@@ -8,31 +8,32 @@ import { Textarea } from "components/ui/textarea";
 import { fetch as apiFetch, getAPIErrorMessage } from "service/http";
 
 type Theme = { config: { headers: Record<string,string>; apps?: unknown[] }; lang: string; revision: string };
-const endpoint = "settings/subscriptions/zomorod";
+
 const prefix = "x-zomorod-";
 const defaults = { "theme-layout":"original", "theme-primary":"#C9992D", "theme-secondary":"#064C38", "show-configs":"true", "show-wireguard":"true", "show-ping":"true", "show-apps":"true", "show-announcement":"true", "announcement-mode":"always", "announcement-times":"", "announcement-duration":"60" };
 const palettes = [["Emerald","#C9992D","#064C38"],["Ocean","#3B82F6","#164E63"],["Violet","#A78BFA","#4C1D95"],["Ruby","#E05265","#7F1D1D"],["Slate","#64748B","#1E293B"],["Amber","#F59E0B","#78350F"]];
 const b64 = (s:string) => btoa(Array.from(new TextEncoder().encode(s), b=>String.fromCharCode(b)).join(""));
 const un64 = (s:string) => {try{return new TextDecoder().decode(Uint8Array.from(atob(s),x=>x.charCodeAt(0)))}catch{return ""}};
 const defaultHeaders = () => Object.fromEntries(Object.entries(defaults).map(([k,v])=>[prefix+k,v]));
-export const ZomorodSettings = () => {
+export const ZomorodSettings = ({adminId,own=false,onSaved}:{adminId?:number;own?:boolean;onSaved?:()=>void}={}) => {
+ const endpoint=own?"/myaccount/zomorod-appearance":adminId?`/settings/subscriptions/zomorod/admin-appearance?admin_id=${adminId}`:"/settings/subscriptions/zomorod";
  const {i18n}=useTranslation(); const fa=i18n.language.startsWith("fa"); const l=(en:string, persian:string)=>fa?persian:en;
  const [theme,setTheme]=useState<Theme|null>(null),[apps,setApps]=useState(""),[status,setStatus]=useState(""),[busy,setBusy]=useState(false),[error,setError]=useState(false);
  const [brand,setBrand]=useState(""),[support,setSupport]=useState("");
  const assign=(t:Theme)=>{setTheme({...t,config:{...t.config,headers:{...defaultHeaders(),...t.config.headers}}});setBrand(un64(t.config.headers[prefix+"store-name-b64"]||""));setSupport(un64(t.config.headers[prefix+"support-id-b64"]||""));setApps(t.config.apps?.length?JSON.stringify(t.config.apps,null,2):"");};
  const refresh=async()=>{setBusy(true);setStatus("");try{assign(await apiFetch<Theme>(endpoint));setError(false)}catch(e){setError(true);setStatus(getAPIErrorMessage(e)||String(e))}finally{setBusy(false)}};
- useEffect(()=>{void refresh()},[]);
+ useEffect(()=>{setTheme(null);void refresh()},[endpoint]);
  const get=(k:string)=>theme?.config.headers[prefix+k]||"";
  const put=(k:string,v:string)=>setTheme(t=>t?({...t,config:{...t.config,headers:{...t.config.headers,[prefix+k]:v}}}):t);
  const save=async()=>{if(!theme)return;setBusy(true);setStatus("");setError(false);try{
  const headers={...theme.config.headers};delete headers[prefix+"store-name-b64"];delete headers[prefix+"support-id-b64"];if(brand.trim())headers[prefix+"store-name-b64"]=b64(brand.trim());let s=support.trim();if(/^@?[A-Za-z0-9_]{4,64}$/.test(s))s="https://t.me/"+s.replace(/^@/,"");if(s)headers[prefix+"support-id-b64"]=b64(s);headers[prefix+"announcement-times"]=get("announcement-times").split(",").map(x=>x.trim()).filter(Boolean).join(",");
  const list=apps.trim()?JSON.parse(apps):[];if(!Array.isArray(list))throw Error(l("Apps must be a JSON array","فهرست برنامه‌ها باید آرایه JSON باشد"));
  const cleaned=list.map((a:any)=>({name:String(a.name??""),platform:String(a.platform??""),icon_url:String(a.icon_url??""),recommended:a.recommended===true,import_url:"",description:{fa:String(a.description?.fa??""),en:String(a.description?.en??"")},download_links:Array.isArray(a.download_links)?a.download_links.map((d:any)=>({name:String(d.name??""),url:String(d.url??""),language:String(d.language??"all")})):[]}));
- assign(await apiFetch<Theme>(endpoint,{method:"PUT",body:{config:{headers,apps:cleaned},lang:theme.lang,revision:theme.revision}}));setStatus(l("Appearance saved. Refresh a subscription page to see it.","ظاهر ذخیره شد؛ صفحه اشتراک را تازه‌سازی کنید."));
+ assign(await apiFetch<Theme>(endpoint,{method:"PUT",body:{config:{headers,apps:cleaned},lang:theme.lang,revision:theme.revision}}));onSaved?.();setStatus(l("Appearance saved. Refresh a subscription page to see it.","ظاهر ذخیره شد؛ صفحه اشتراک را تازه‌سازی کنید."));
  }catch(e){setError(true);setStatus(getAPIErrorMessage(e)||String(e))}finally{setBusy(false)}};
  const reset=()=>{if(theme){assign({...theme,lang:"fa",config:{headers:defaultHeaders()}});setStatus(l("Defaults selected; save to apply.","پیش‌فرض انتخاب شد؛ برای اعمال ذخیره کنید."));setError(false)}};
  const box="flex flex-col gap-2 min-w-0 text-sm font-medium";
- return <SettingsCard title={l("Zomorod subscription appearance","تنظیمات ظاهری زمرد")} description={l("Change the active Zomorod template for all users. Separate from global subscription settings.","ظاهر قالب فعال زمرد برای همه کاربران؛ مستقل از تنظیمات عمومی اشتراک.")} actions={<><Button type="button" variant="outline" disabled={busy} onClick={refresh}>{l("Refresh","بازخوانی")}</Button><Button type="button" variant="outline" disabled={!theme||busy} onClick={reset}>{l("Reset","پیش‌فرض")}</Button><Button type="button" loading={busy} disabled={!theme||busy} onClick={save}>{l("Save appearance","ذخیره ظاهر")}</Button></>}>
+ return <SettingsCard title={own||adminId?l("Private Zomorod appearance","ظاهر اختصاصی زمرد"):l("Zomorod subscription appearance","تنظیمات ظاهری زمرد")} description={own||adminId?l("Only this admin’s users inherit this appearance.","فقط کاربران متعلق به این ادمین این ظاهر را دریافت می‌کنند."):l("Change the active Zomorod template for all users. Separate from global subscription settings.","ظاهر قالب فعال زمرد برای همه کاربران؛ مستقل از تنظیمات عمومی اشتراک.")} actions={<><Button type="button" variant="outline" disabled={busy} onClick={refresh}>{l("Refresh","بازخوانی")}</Button><Button type="button" variant="outline" disabled={!theme||busy} onClick={reset}>{l("Reset","پیش‌فرض")}</Button><Button type="button" loading={busy} disabled={!theme||busy} onClick={save}>{l("Save appearance","ذخیره ظاهر")}</Button></>}>
  {status&&<p role="status" className={error?"text-sm text-red-500":"text-sm text-emerald-500"}>{status}</p>}
  {!theme?<p className="text-sm text-panel-text-muted">{busy?l("Loading…","در حال دریافت…"):l("Template settings could not be loaded.","تنظیمات قالب دریافت نشد.")}</p>:<>
  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

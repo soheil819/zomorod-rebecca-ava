@@ -2,7 +2,7 @@
 
 This opt-in add-on contains only original Zomorod integration code. It does **not** contain a Rebecca checkout, compiled Rebecca binary, credentials, or data. It was designed and tested against Rebecca 1.14.0's Go/React integration points; other versions may be incompatible and the source installer stops if the expected entry points differ.
 
-## Install on your own source checkout
+## Install or upgrade on your own source checkout
 
 1. Install the template using this project's pinned `install.sh` (or keep the already active 0.1.1 template). The template filename remains stable intentionally: `subscription/zomorod-rebecca-0.1.1-preview.html`.
 2. Obtain an authorized Rebecca source checkout separately. Commit or stash your work; create a dedicated branch. In the directory containing this release's `native-settings/` folder:
@@ -18,3 +18,11 @@ python3 native-settings/apply.py /path/to/your/rebecca-source --apply  # source 
 The native endpoint requires the same administrative permission as the existing subscription settings. It validates allowed fields, HTML/JSON escaping, HTTPS links, and revision conflicts; only the named template's settings script and default language attribute are changed with an atomic replacement. Other subscription templates, users, traffic, nodes, and database records are not modified. To revert an installation, roll back the source integration or deploy your pre-integration binary; to revert a saved appearance, use the settings card and Save, or restore your backed-up template file while the panel is not editing it.
 
 Tested: dry run / apply / idempotence on a compatible source checkout, Go validation tests, dashboard build, authentication rejection for unauthenticated API, save/reload of theme through the native API and actual subscription HTML rendering on an isolated test installation. Full browser UI and all panel versions/installation types are not asserted as verified. This is a preview release, not an official Rebecca update.
+
+## Per-admin settings and private namespace
+
+Version 0.1.3 adds an owner-only compact Admin store management card for name, support contact and private path, plus My Account self-management. The full-access owner can define a slug and enable it for a specific admin; each admin can edit only their own slug and appearance. Slugs must be lowercase ASCII letters/digits/hyphens/underscores, at most 32 characters, globally unique. Only native signed-token requests match a namespace. The native user owner must match the namespace; another owner's token is rejected. Signed namespace primary links coexist with existing native key/username-key/token links. A raw username-key URL is never interpreted as a signed namespace, preserving the legacy collision case. Foreign-panel tokens are not accepted by this module.
+
+Admin appearance saves to a separate selected template named by numeric admin ID; it merges the existing subscription-settings JSON and keeps global template and unrelated overrides intact. Unsupported existing custom template paths are refused. Upgrading from 0.1.2 preserves installed custom HTML and only replaces an exact matching prior add-on source file. Review any local divergent edits manually.
+
+Additional QA: fresh install and upgrade from 0.1.2 reproduced all 15 reviewed source-integration files byte-for-byte; Go tests verified owner authorization, uniqueness, wrong-owner signed-token rejection, preserved native routes and separate admin appearance. Isolated instance tests confirmed private link generation, rendered admin-specific HTML and the username collision case. User/admin migration data is not part of this package.
