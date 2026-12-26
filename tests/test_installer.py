@@ -32,7 +32,8 @@ class TestInstaller(unittest.TestCase):
   self.assertEqual(p.returncode==0,ok,p.stdout+p.stderr)
   self.assertNotIn('fake-qa-token',p.stdout+p.stderr);return p
  def test_activate_preserve_and_rollback(self):
-  self.run_install()
+  result=self.run_install()
+  self.assertIn('Template-only install.',result.stdout)
   self.assertEqual(self.settings[KEY],'subscription/zomorod-rebecca-0.1.1-preview.html')
   self.assertFalse(self.settings['template_defaults'][KEY]);self.assertFalse(self.settings['template_defaults']['clash_subscription_template'])
   self.assertEqual(self.settings['subscription_ports'],[443,8443]);self.assertEqual(self.settings['subscription_path'],'custom-sub')
@@ -41,6 +42,8 @@ class TestInstaller(unittest.TestCase):
   self.run_install('--rollback',str(backup));self.assertEqual(self.settings,self.initial)
  def test_manual_and_idempotent(self):
   self.run_install('--files-only');self.run_install('--files-only');self.assertEqual(self.calls,[])
+ def test_missing_native_source_refused(self):
+  self.run_install('--native-source',str(self.root/'not-a-source'),ok=False);self.assertFalse((self.data/'templates').exists())
  def test_dry_run(self):
   self.run_install('--dry-run');self.assertFalse((self.data/'templates').exists());self.assertTrue(all(c[0]=='GET' for c in self.calls))
  def test_hash_rejection(self):

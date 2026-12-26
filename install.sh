@@ -221,7 +221,8 @@ def main():
         print('Activation not verified. Backup: '+str(backup),file=sys.stderr)
         raise
     print('Rebecca subscription template activated and verified through native API.')
-    print('Studio file:',studio_path);print('Rollback backup:',backup);print('No restart performed. Test a subscription page before sharing.')
+    print('Studio file:',studio_path);print('Rollback backup:',backup);print('HTML activation did not restart Rebecca. Test a subscription page before sharing.')
+    native_deploy(args,token)
 try:main()
 except KeyboardInterrupt:print('Cancelled.',file=sys.stderr);sys.exit(1)
 except Exception as e:print('Error: '+str(e),file=sys.stderr);sys.exit(1)
