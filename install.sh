@@ -9,9 +9,9 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from urllib.request import build_opener, ProxyHandler, HTTPSHandler, HTTPRedirectHandler, Request
 
-VERSION='0.1.0-preview'
-RELEASE='https://raw.githubusercontent.com/soheil819/zomorod-rebecca/v'+VERSION+'/prebuilt/'
-HASHES={'index.html':'63d4554dbb47591e130880bf365eb1209286340ac4ef52fd335312b7a09aca4c','studio.html':'c2c03525664e9cff7a27427caa8cb0cc41df3c50ed11f481b5272fd0ee167d0e'}
+VERSION='0.1.1-preview'
+RELEASE='https://raw.githubusercontent.com/soheil819/zomorod-rebecca-ava/v'+VERSION+'/prebuilt/'
+HASHES={'index.html': '6a4141bbaa977b0c883e3a5cc0447f77225d3d71fb58099863e5664ca96c8794', 'studio.html': 'c02f02ad9acba43d19c5d7a18efa39acb237b17ffd37954bd7f02520f284cb15'}
 NAME='subscription/zomorod-rebecca-'+VERSION+'.html'
 KEY='subscription_page_template'
 class NoRedirect(HTTPRedirectHandler):

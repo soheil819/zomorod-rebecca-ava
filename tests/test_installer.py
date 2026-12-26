@@ -33,7 +33,7 @@ class TestInstaller(unittest.TestCase):
   self.assertNotIn('fake-qa-token',p.stdout+p.stderr);return p
  def test_activate_preserve_and_rollback(self):
   self.run_install()
-  self.assertEqual(self.settings[KEY],'subscription/zomorod-rebecca-0.1.0-preview.html')
+  self.assertEqual(self.settings[KEY],'subscription/zomorod-rebecca-0.1.1-preview.html')
   self.assertFalse(self.settings['template_defaults'][KEY]);self.assertFalse(self.settings['template_defaults']['clash_subscription_template'])
   self.assertEqual(self.settings['subscription_ports'],[443,8443]);self.assertEqual(self.settings['subscription_path'],'custom-sub')
   installed=self.data/'templates'/self.settings[KEY];self.assertTrue(installed.is_file());self.assertEqual(installed.stat().st_mode&0o777,0o644);self.assertEqual(installed.parent.stat().st_mode&0o777,0o755)

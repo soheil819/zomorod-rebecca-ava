@@ -4,7 +4,7 @@
 
 **Zomorod-Rebecca** — قالب مستقل صفحه اشتراک ربکا، با رابط کاربری زمرد آوا و چهار تم قابل شخصی‌سازی.
 
-[English](README.en.md) · [نسخه‌های منتشرشده](https://github.com/soheil819/zomorod-rebecca/releases)
+[English](README.en.md) · [نسخه‌های منتشرشده](https://github.com/soheil819/zomorod-rebecca-ava/releases)
 
 ## نصب تک‌خطی
 
@@ -13,19 +13,19 @@
 </div>
 
 ```bash
-tmp=$(mktemp) && curl -fsSL "https://raw.githubusercontent.com/soheil819/zomorod-rebecca/v0.1.0-preview/install.sh" -o "$tmp" && sudo bash "$tmp"
+tmp=$(mktemp) && curl -fsSL "https://raw.githubusercontent.com/soheil819/zomorod-rebecca-ava/v0.1.1-preview/install.sh" -o "$tmp" && sudo bash "$tmp"
 ```
 
 <div dir="rtl" align="right">
 
-> پیش‌نمایش 0.1.0: قبل از استفاده عمومی، روی ساب آزمایشی بررسی کنید. نصب‌کننده ابتدا فایل‌ها را با SHA-256 بررسی می‌کند، تنظیم قبلی را ذخیره می‌کند و تنها فیلدهای صفحه اشتراک را از API رسمی Rebecca تغییر می‌دهد. **سرویس‌ها ریستارت نمی‌شوند** و قالب‌های Clash، Sing-box، Xray، تنظیمات نود یا کاربران تغییر نمی‌کنند. تنظیمات اختصاصی ادمین‌ها حفظ می‌شوند.
+> پیش‌نمایش 0.1.1: قبل از استفاده عمومی، روی ساب آزمایشی بررسی کنید. نصب‌کننده ابتدا فایل‌ها را با SHA-256 بررسی می‌کند، تنظیم قبلی را ذخیره می‌کند و تنها فیلدهای صفحه اشتراک را از API رسمی Rebecca تغییر می‌دهد. **سرویس‌ها ریستارت نمی‌شوند** و قالب‌های Clash، Sing-box، Xray، تنظیمات نود یا کاربران تغییر نمی‌کنند. تنظیمات اختصاصی ادمین‌ها حفظ می‌شوند.
 
 ### نصب فقط فایل‌ها (بدون تغییر پنل)
 
 </div>
 
 ```bash
-tmp=$(mktemp) && curl -fsSL "https://raw.githubusercontent.com/soheil819/zomorod-rebecca/v0.1.0-preview/install.sh" -o "$tmp" && sudo bash "$tmp" --files-only
+tmp=$(mktemp) && curl -fsSL "https://raw.githubusercontent.com/soheil819/zomorod-rebecca-ava/v0.1.1-preview/install.sh" -o "$tmp" && sudo bash "$tmp" --files-only
 ```
 
 <div dir="rtl" align="right">
@@ -35,7 +35,7 @@ tmp=$(mktemp) && curl -fsSL "https://raw.githubusercontent.com/soheil819/zomorod
 </div>
 
 ```text
-subscription/zomorod-rebecca-0.1.0-preview.html
+subscription/zomorod-rebecca-0.1.1-preview.html
 ```
 
 <div dir="rtl" align="right">
@@ -52,7 +52,7 @@ subscription/zomorod-rebecca-0.1.0-preview.html
 - فایل‌های HTML مستقل. هیچ تغییری در خروجی کلاینت‌ها ایجاد نمی‌شود.
 
 ## استودیوی تنظیمات
-فایل [studio.html](https://github.com/soheil819/zomorod-rebecca/releases) را دانلود و در مرورگر باز کنید. چهار تم، رنگ‌ها، نام برند، پشتیبانی، زبان، نمایش بخش‌ها، ساعت‌بندی اعلان و فهرست اپلیکیشن‌ها را تنظیم کنید و از دکمه دانلود قالب استفاده کنید. خروجی HTML را در پوشه سفارشی Rebecca با نام جدید ذخیره و در تنظیمات Subscription Page Template انتخاب کنید.
+فایل [studio.html](https://github.com/soheil819/zomorod-rebecca-ava/releases) را دانلود و در مرورگر باز کنید. چهار تم، رنگ‌ها، نام برند، پشتیبانی، زبان، نمایش بخش‌ها، ساعت‌بندی اعلان و فهرست اپلیکیشن‌ها را تنظیم کنید و از دکمه دانلود قالب استفاده کنید. خروجی HTML را در پوشه سفارشی Rebecca با نام جدید ذخیره و در تنظیمات Subscription Page Template انتخاب کنید.
 
 | Original | Neon |
 |---|---|
@@ -68,7 +68,7 @@ subscription/zomorod-rebecca-0.1.0-preview.html
 </div>
 
 ```bash
-tmp=$(mktemp) && curl -fsSL "https://raw.githubusercontent.com/soheil819/zomorod-rebecca/v0.1.0-preview/install.sh" -o "$tmp" && sudo bash "$tmp" --rollback /path/to/settings-backup.json
+tmp=$(mktemp) && curl -fsSL "https://raw.githubusercontent.com/soheil819/zomorod-rebecca-ava/v0.1.1-preview/install.sh" -o "$tmp" && sudo bash "$tmp" --rollback /path/to/settings-backup.json
 ```
 
 <div dir="rtl" align="right">
@@ -77,6 +77,6 @@ tmp=$(mktemp) && curl -fsSL "https://raw.githubusercontent.com/soheil819/zomorod
 رندر موتور واقعی Rebecca/Pongo2، Build، هشت ترکیب دسکتاپ/موبایل، API خواندنی ساب تست، استودیوی خروجی و ۷ آزمون نصب/بازگشت تأیید شده‌اند. آزمایش اتصال واقعی همه پروتکل‌ها و Push بومی تکمیل نشده است؛ جایگاه پینگ مرورگر مقدار ساختگی نمایش نمی‌دهد. این نسخه Preview است.
 
 ## اعتبار و سورس
-این پروژه پورت مستقل [Zomorod-Ava](https://github.com/soheil819/zomorod-ava) بر پایه طرح اصلی [Zomorod by PEDIHS](https://github.com/PEDIHS/zomorod-template) است؛ اعتبار طراحی و کد اصلی متعلق به نویسندگان آن است. این پروژه وابسته یا ریلیز رسمی Rebecca نیست و هیچ سورس خصوصی، توکن یا تنظیم واقعی سرور در آن منتشر نشده است.
+این پروژه پورت مستقل [Zomorod-Ava](https://github.com/soheil819/zomorod-pasarguard-ava) بر پایه طرح اصلی [Zomorod by PEDIHS](https://github.com/PEDIHS/zomorod-template) است؛ اعتبار طراحی و کد اصلی متعلق به نویسندگان آن است. این پروژه وابسته یا ریلیز رسمی Rebecca نیست و هیچ سورس خصوصی، توکن یا تنظیم واقعی سرور در آن منتشر نشده است.
 
 </div>
