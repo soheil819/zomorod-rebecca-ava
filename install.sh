@@ -9,7 +9,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from urllib.request import build_opener, ProxyHandler, HTTPSHandler, HTTPRedirectHandler, Request
 
-VERSION='0.1.3-preview'
+VERSION='0.1.4-preview'
 TEMPLATE_VERSION='0.1.1-preview'
 RELEASE='https://raw.githubusercontent.com/soheil819/zomorod-rebecca-ava/v'+VERSION+'/prebuilt/'
 HASHES={'index.html': '6a4141bbaa977b0c883e3a5cc0447f77225d3d71fb58099863e5664ca96c8794', 'studio.html': 'c02f02ad9acba43d19c5d7a18efa39acb237b17ffd37954bd7f02520f284cb15'}

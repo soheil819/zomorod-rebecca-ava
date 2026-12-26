@@ -14,8 +14,10 @@ FILES={
  'zomorod_store_profile.go':'internal/app/api/zomorod_store_profile.go',
  'zomorod_namespace.go':'internal/app/user/zomorod_namespace.go',
  'zomorod_namespace_test.go':'internal/app/user/zomorod_namespace_test.go',
+ 'zomorod_theme_inheritance.go':'internal/app/user/zomorod_theme_inheritance.go',
+ 'zomorod_theme_inheritance_test.go':'internal/app/user/zomorod_theme_inheritance_test.go',
 }
-PREVIOUS={'ZomorodSettings.tsx':'a59e475a1118cf22a78aa64d23fad74f7af041a13430e002ea469becb2232d50'}
+PREVIOUS={'zomorod_settings_test.go': ['ca683b893f2e61407f20d2f4f24ccab3b58e2599acb6725bd5743fdd387fca01'], 'zomorod_namespaces.go': ['5536c7908ce34cb2c1216d5f3fecd7dcf09d1b8c2de066df49fe21da9605b696'], 'zomorod_store_profile.go': ['36ca6cc94f713108a5a83c51f9992f5b78cb9960bd60f27eb603df0145962c15'], 'zomorod_admin_appearance.go': ['3fc119a24797b9d0c5904f4a6e21e42eaa2c994aaf527c97440d8eb2683cf350'], 'ZomorodNamespaces.tsx': ['37477016df6ca82b56f04487936f61432352e76badf15e661bd8ec76675c6e14'], 'ZomorodSettings.tsx': ['a59e475a1118cf22a78aa64d23fad74f7af041a13430e002ea469becb2232d50', 'e9a2fc70fcff2a0fc7a653071f689d50cee868afd9d00a0e2ad009c189a15892'], 'zomorod_admin_appearance_test.go': ['ed2720ff4f2e02a30d0239e43137cd78734d94969a7c962f80aff73c80535a55'], 'zomorod_namespace_test.go': ['e6550ed0fd3cdb60146b4132c4ea0d9f132562785f932f0107cfabb045c7f68c'], 'zomorod_namespace.go': ['3bde1ab5de77d868a21c50ecff83ad34187d63b121085cda087bfbf09f15cde9'], 'zomorod_settings.go': ['d658d917b9df656068f274dd89651b0968136704ff9baa7ad193ce3833364e90']}
 ROUTE='r.HandleFunc("/settings/subscriptions/zomorod", s.requireSudo(s.handleZomorodSettings))'
 NS='r.HandleFunc("/settings/subscriptions/zomorod/namespaces", s.requireAdmin(s.handleZomorodNamespaces))'
 APPEAR='r.HandleFunc("/settings/subscriptions/zomorod/admin-appearance", s.requireAdmin(s.handleZomorodAdminAppearance))'
@@ -48,7 +50,7 @@ def prepare(root):
   if path.exists():
    old=path.read_bytes()
    if old==data:continue
-   if hashlib.sha256(old).hexdigest()!=PREVIOUS.get(name):raise ValueError(f'Existing differing file: {rel}')
+   if hashlib.sha256(old).hexdigest() not in PREVIOUS.get(name,[]):raise ValueError(f'Existing differing file: {rel}')
   plan[path]=data
  def edit(rel,transform):
   p=checked(root,rel);original=p.read_bytes();nl=b'\r\n' if b'\r\n' in original else b'\n';text=original.decode().replace('\r\n','\n');result=transform(text).replace('\n',nl.decode()).encode()
@@ -78,9 +80,14 @@ def prepare(root):
  def subscription(text):
   text=after(text,'type SubscriptionRenderRequest struct {','\n\tZomorodAdminID   int64')
   text=after(text,'func (s Service) ResolveSubscriptionAlias(ctx context.Context, path string, query url.Values) (SubscriptionRenderRequest, bool, error) {','\n\tif req, matched, err := s.resolveZomorodNamespace(ctx, path); matched || err != nil {\n\t\treturn req, matched, err\n\t}')
-  return after(text,'func (s Service) resolveSubscriptionUser(ctx context.Context, req SubscriptionRenderRequest) (UserDetail, error) {','\n\tif req.ZomorodAdminID > 0 {\n\t\treturn s.resolveZomorodNamespaceUser(ctx, req)\n\t}')
+  text=after(text,'func (s Service) resolveSubscriptionUser(ctx context.Context, req SubscriptionRenderRequest) (UserDetail, error) {','\n\tif req.ZomorodAdminID > 0 {\n\t\treturn s.resolveZomorodNamespaceUser(ctx, req)\n\t}')
+  return before(text,'return renderSubscriptionPageTemplate(content, user, rawLinks, path+"/usage",','content = s.inheritZomorodGlobalTheme(ctx, user.AdminID, content)\n\t')
  edit('internal/app/user/subscription.go',subscription)
- edit('internal/app/user/links.go',lambda t:after(t,'primary := selectPrimaryLink(links, credentialKey != "", subadress != "", preferredType(req.Preferred, settings.DefaultSubscriptionType))','\n\tif private := zomorodNamespaceLink(settings, admin, salt, req.RequestOrigin, token); private != "" {\n\t\tlinks.Set("zomorod-private", private)\n\t\tprimary = private\n\t}'))
+ def links(text):
+  if 'if private := zomorodNamespaceLink(settings, admin, salt, req.RequestOrigin, token); private != "" {' not in text:
+   text=after(text,'primary := selectPrimaryLink(links, credentialKey != "", subadress != "", preferredType(req.Preferred, settings.DefaultSubscriptionType))','\n\tif private := zomorodNamespaceLink(settings, admin, salt, req.RequestOrigin, token); private != "" {\n\t\tlinks.Set("zomorod-private", private)\n\t\tprimary = private\n\t}')
+  return after(text,'primary = private','\n\t\tif keyLink := zomorodNamespaceLink(settings, admin, salt, req.RequestOrigin, credentialKey); keyLink != "" {\n\t\t\tlinks.Set("zomorod-private-key", keyLink)\n\t\t}')
+ edit('internal/app/user/links.go',links)
  return plan
 
 def atomic_write(path,data):

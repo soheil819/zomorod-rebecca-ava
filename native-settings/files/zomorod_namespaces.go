@@ -16,22 +16,24 @@ import (
 var namespaceMu sync.Mutex
 
 type namespaceRow struct {
-	ID               int64  `json:"admin_id"`
-	Username         string `json:"username"`
-	Slug             string `json:"slug"`
-	Enabled          bool   `json:"enabled"`
-	Users            int64  `json:"user_count"`
-	Domain           string `json:"subscription_domain"`
-	StoreName        string `json:"store_name"`
-	SupportID        string `json:"support_id"`
-	CustomAppearance bool   `json:"custom_appearance"`
+	ID                 int64  `json:"admin_id"`
+	Username           string `json:"username"`
+	Slug               string `json:"slug"`
+	Enabled            bool   `json:"enabled"`
+	Users              int64  `json:"user_count"`
+	Domain             string `json:"subscription_domain"`
+	StoreName          string `json:"store_name"`
+	SupportID          string `json:"support_id"`
+	CustomAppearance   bool   `json:"custom_appearance"`
+	InheritGlobalTheme bool   `json:"inherit_global_theme"`
 }
 type namespaceUpdate struct {
-	ID        int64   `json:"admin_id"`
-	Slug      string  `json:"slug"`
-	Enabled   bool    `json:"enabled"`
-	StoreName *string `json:"store_name"`
-	SupportID *string `json:"support_id"`
+	ID                 int64   `json:"admin_id"`
+	Slug               string  `json:"slug"`
+	Enabled            bool    `json:"enabled"`
+	StoreName          *string `json:"store_name"`
+	SupportID          *string `json:"support_id"`
+	InheritGlobalTheme *bool   `json:"inherit_global_theme"`
 }
 
 func (s *Server) namespaceRows(ctx context.Context, only int64) ([]namespaceRow, error) {
@@ -56,6 +58,13 @@ func (s *Server) namespaceRows(ctx context.Context, only int64) ([]namespaceRow,
 		}
 		r.Slug, r.Enabled = userapp.ZomorodNamespace(json.RawMessage(raw))
 		r.StoreName, r.SupportID, r.CustomAppearance = namespaceProfile(raw, r.ID, r.Username)
+		r.InheritGlobalTheme = !r.CustomAppearance
+		var opts map[string]json.RawMessage
+		if json.Unmarshal([]byte(raw), &opts) == nil {
+			if value, ok := opts[userapp.ZomorodInheritThemeKey]; ok {
+				_ = json.Unmarshal(value, &r.InheritGlobalTheme)
+			}
+		}
 		out = append(out, r)
 	}
 	return out, rows.Err()
@@ -133,6 +142,9 @@ func (s *Server) updateNamespace(ctx context.Context, id int64, u namespaceUpdat
 	} else {
 		m[userapp.ZomorodNamespaceSlugKey], _ = json.Marshal(u.Slug)
 		m[userapp.ZomorodNamespaceEnabledKey], _ = json.Marshal(u.Enabled)
+	}
+	if u.InheritGlobalTheme != nil {
+		m[userapp.ZomorodInheritThemeKey], _ = json.Marshal(*u.InheritGlobalTheme)
 	}
 	var restore func()
 	committed := false

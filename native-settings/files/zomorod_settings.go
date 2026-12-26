@@ -46,9 +46,10 @@ type zomorodTheme struct {
 	Apps    []zomorodApp      `json:"apps,omitempty"`
 }
 type zomorodEdit struct {
-	Config   zomorodTheme `json:"config"`
-	Lang     string       `json:"lang"`
-	Revision string       `json:"revision"`
+	Config             zomorodTheme `json:"config"`
+	Lang               string       `json:"lang"`
+	Revision           string       `json:"revision"`
+	InheritGlobalTheme *bool        `json:"inherit_global_theme,omitempty"`
 }
 
 func zomorodHTTPS(v string) bool {

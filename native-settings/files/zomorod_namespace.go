@@ -9,6 +9,7 @@ import (
 
 var zomorodSlugPattern = regexp.MustCompile(`^[a-z0-9][a-z0-9_-]{0,31}$`)
 var zomorodSignedPattern = regexp.MustCompile(`^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]{43}$`)
+var zomorodRawKeyPattern = regexp.MustCompile(`(?i)^(?:[0-9a-f]{32}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$`)
 
 const ZomorodNamespaceSlugKey = "zomorod_namespace_slug"
 const ZomorodNamespaceEnabledKey = "zomorod_namespace_enabled"
@@ -29,7 +30,7 @@ func ZomorodNamespace(raw json.RawMessage) (string, bool) {
 }
 func zomorodNamespaceLink(base SubscriptionSettings, admin AdminLinkSettings, salt, origin, token string) string {
 	slug, enabled := ZomorodNamespace(admin.SubscriptionSettings)
-	if !enabled || !zomorodSignedPattern.MatchString(token) {
+	if !enabled || (!zomorodSignedPattern.MatchString(token) && !zomorodRawKeyPattern.MatchString(token)) {
 		return ""
 	}
 	base.SubscriptionPath = "sub/" + slug
@@ -40,14 +41,24 @@ func zomorodNamespaceLink(base SubscriptionSettings, admin AdminLinkSettings, sa
 	return prefixes[0] + "/" + token
 }
 
-// Recognize only the namespaced, signed-token form. Keep pre-existing native username/key URLs unmodified.
+// Recognize signed tokens and raw native UUIDs in a registered namespace, while preserving exact native username/key collisions.
 func (s Service) resolveZomorodNamespace(ctx context.Context, path string) (SubscriptionRenderRequest, bool, error) {
 	if !strings.HasPrefix(path, "/sub/") {
 		return SubscriptionRenderRequest{}, false, nil
 	}
 	parts := strings.Split(strings.Trim(strings.TrimPrefix(path, "/sub/"), "/"), "/")
-	if len(parts) < 2 || !ValidZomorodNamespaceSlug(parts[0]) || !zomorodSignedPattern.MatchString(parts[1]) {
+	if len(parts) < 2 || !ValidZomorodNamespaceSlug(parts[0]) || (!zomorodSignedPattern.MatchString(parts[1]) && !zomorodRawKeyPattern.MatchString(parts[1])) {
 		return SubscriptionRenderRequest{}, false, nil
+	}
+	signed := zomorodSignedPattern.MatchString(parts[1])
+	// The old username/key URL may be byte-identical to a namespace UUID URL.
+	// Preserve a previously valid exact native pair before applying namespace ownership.
+	if !signed {
+		if native, ok := resolvePrefixedSubscriptionPath(path, "/sub/"); ok && native.Username == parts[0] && native.Key == parts[1] {
+			if _, err := s.repo.subscriptionUserByKey(ctx, native.Username, native.Key); err == nil {
+				return native, true, nil
+			}
+		}
 	}
 	req, ok := resolvePrefixedSubscriptionPath(path, "/sub/"+parts[0]+"/")
 	if !ok || req.Identifier != parts[1] || req.Username != "" || req.Key != "" {
@@ -77,24 +88,35 @@ func (s Service) resolveZomorodNamespace(ctx context.Context, path string) (Subs
 		return SubscriptionRenderRequest{}, true, e
 	}
 	if owner == 0 {
+		if !signed {
+			return SubscriptionRenderRequest{}, false, nil
+		}
 		return SubscriptionRenderRequest{}, true, clientError(404, "Not Found")
 	}
 	req.ZomorodAdminID = owner
 	return req, true, nil
 }
 func (s Service) resolveZomorodNamespaceUser(ctx context.Context, req SubscriptionRenderRequest) (UserDetail, error) {
-	if req.ZomorodAdminID <= 0 || !zomorodSignedPattern.MatchString(req.Identifier) {
+	if req.ZomorodAdminID <= 0 {
 		return UserDetail{}, clientError(404, "Not Found")
 	}
-	secret, e := s.repo.subscriptionSecretKey(ctx)
-	if e != nil {
-		return UserDetail{}, e
-	}
-	payload, ok := parseSubscriptionToken(req.Identifier, secret)
-	if !ok {
+	var u UserDetail
+	var e error
+	if zomorodSignedPattern.MatchString(req.Identifier) {
+		secret, err := s.repo.subscriptionSecretKey(ctx)
+		if err != nil {
+			return UserDetail{}, err
+		}
+		payload, ok := parseSubscriptionToken(req.Identifier, secret)
+		if !ok {
+			return UserDetail{}, clientError(404, "Not Found")
+		}
+		u, e = s.subscriptionTokenUser(ctx, payload)
+	} else if zomorodRawKeyPattern.MatchString(req.Identifier) {
+		u, e = s.repo.subscriptionUserByKey(ctx, "", req.Identifier)
+	} else {
 		return UserDetail{}, clientError(404, "Not Found")
 	}
-	u, e := s.subscriptionTokenUser(ctx, payload)
 	if e != nil {
 		return UserDetail{}, e
 	}

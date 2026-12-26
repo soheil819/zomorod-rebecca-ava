@@ -7,13 +7,13 @@ Independent subscription-page template ported from [Zomorod-Ava](https://github.
 Run on the Rebecca **panel host**, not a node. Requires Bash, Python 3 and curl. Enter the panel origin and full-access API key when prompted (hidden, not stored). The installer pins the preview tag, verifies assets by SHA-256, preserves existing configuration, creates a rollback snapshot and activates only the subscription page via Rebecca's native settings API. No restart.
 
 ```bash
-tmp=$(mktemp) && curl -fsSL "https://raw.githubusercontent.com/soheil819/zomorod-rebecca-ava/v0.1.3-preview/install.sh" -o "$tmp" && sudo bash "$tmp"
+tmp=$(mktemp) && curl -fsSL "https://raw.githubusercontent.com/soheil819/zomorod-rebecca-ava/v0.1.4-preview/install.sh" -o "$tmp" && sudo bash "$tmp"
 ```
 
 For file-only staging:
 
 ```bash
-tmp=$(mktemp) && curl -fsSL "https://raw.githubusercontent.com/soheil819/zomorod-rebecca-ava/v0.1.3-preview/install.sh" -o "$tmp" && sudo bash "$tmp" --files-only
+tmp=$(mktemp) && curl -fsSL "https://raw.githubusercontent.com/soheil819/zomorod-rebecca-ava/v0.1.4-preview/install.sh" -o "$tmp" && sudo bash "$tmp" --files-only
 ```
 
 Use the reported custom templates directory in Settings → Subscriptions. Turn off Use default only for Subscription Page Template; select `subscription/zomorod-rebecca-0.1.1-preview.html`. Existing per-admin overrides are not changed. For Docker/path mappings see `--data-dir --templates-dir --panel-templates-dir`. Remote API authentication requires HTTPS with valid TLS; plain HTTP is permitted only on loopback. Rollback uses `--rollback /path/to/settings-backup.json`, refuses conflicts and preserves the other settings. Use `--dry-run` before activation.
@@ -31,7 +31,11 @@ With the optional native integration enabled, System → Settings → Subscripti
 
 ## Private admin subscription namespace and appearance (new in 0.1.3)
 
-The native add-on supports an owner-only Admin store management card under Settings → Subscriptions with store name, support contact, private slug and enabled state in one atomic save, and independent Zomorod appearance per admin; each signed-in admin can manage their own path and appearance in My Account. Generated primary URLs use `/sub/<slug>/<signed-token>` for enabled namespaces. The native token verifier enforces ownership on private requests (including usage, info, and supported VPN file/Push routes); wrong-owner, disabled and unknown namespaces fail closed. Existing ordinary Rebecca subscription links remain valid, including a username/key URL whose username happens to equal a namespace slug. This does not validate historic tokens from another panel or transfer data. No production admin data or private source is included.
+The native add-on supports an owner-only Admin store management card under Settings → Subscriptions with store name, support contact, private slug and enabled state in one atomic save, and independent Zomorod appearance per admin; each signed-in admin can manage their own path and appearance in My Account. Generated primary URLs use `/sub/<slug>/<signed-token>` for enabled namespaces; `/sub/<slug>/<UUID>` is also accepted. Native signed-token and UUID verification enforce ownership on private requests (including usage, info, and supported VPN file/Push routes); wrong-owner, disabled and unknown namespaces fail closed. Existing ordinary Rebecca subscription links remain valid, including a username/key URL whose username happens to equal a namespace slug. This does not validate historic tokens from another panel or transfer data. No production admin data or private source is included.
+
+## Inherit the global palette (new in 0.1.4)
+
+A per-store switch chooses the global layout/colors or the store's saved private palette. Inheritance does not overwrite the saved store palette, brand, support, or other appearance choices. New store branding inherits the global palette unless explicitly customized. Both signed and ordinary UUID private links enforce the same admin ownership checks; existing exact native username/key URLs still work.
 
 ## Preview & limitations
 ![Glass](screenshots/glass-desktop.png)

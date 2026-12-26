@@ -48,6 +48,22 @@ func TestZomorodNamespaceOwnership(t *testing.T) {
 			t.Fatal("foreign user's token accepted")
 		}
 	}
+	for _, tail := range []string{"", "/info", "/usage"} {
+		req, matched, e := s.ResolveSubscriptionAlias(ctx, "/sub/alpha/"+key+tail, url.Values{})
+		if e != nil || !matched || req.ZomorodAdminID != 71 {
+			t.Fatal("raw namespace route failed", e)
+		}
+		if got, e := s.resolveSubscriptionUser(ctx, req); e != nil || got.ID != u.ID {
+			t.Fatal("valid raw namespace key denied", e)
+		}
+		req, matched, e = s.ResolveSubscriptionAlias(ctx, "/sub/beta/"+key+tail, url.Values{})
+		if e != nil || !matched {
+			t.Fatal("foreign raw route failed to resolve", e)
+		}
+		if _, e = s.resolveSubscriptionUser(ctx, req); e == nil {
+			t.Fatal("foreign raw key accepted")
+		}
+	}
 	if _, _, e = s.ResolveSubscriptionAlias(ctx, "/sub/unknown/"+tok, url.Values{}); e == nil {
 		t.Fatal("unknown namespace accepted")
 	}

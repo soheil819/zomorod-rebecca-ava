@@ -1,8 +1,11 @@
 package api
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	userapp "github.com/rebeccapanel/rebecca/internal/app/user"
 	"io"
 	"net/http"
 	"os"
@@ -44,6 +47,11 @@ func zomorodAtomicWrite(path string, data []byte, mode os.FileMode) error {
 		e = os.Rename(tmp, path)
 	}
 	return e
+}
+func scopedZomorodRevision(v *zomorodEdit, inherit bool) {
+	v.InheritGlobalTheme = &inherit
+	sum := sha256.Sum256([]byte(fmt.Sprintf("%s:%t", v.Revision, inherit)))
+	v.Revision = hex.EncodeToString(sum[:])
 }
 func (s *Server) handleZomorodAdminAppearance(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet && r.Method != http.MethodPut {
@@ -121,6 +129,11 @@ func (s *Server) handleZomorodAdminAppearance(w http.ResponseWriter, r *http.Req
 		writeError(w, 409, "Invalid Zomorod template format")
 		return
 	}
+	inherit := existing != name
+	if value, ok := overrides[userapp.ZomorodInheritThemeKey]; ok {
+		_ = json.Unmarshal(value, &inherit)
+	}
+	scopedZomorodRevision(&current, inherit)
 	if r.Method == http.MethodGet {
 		writeJSON(w, 200, current)
 		return
@@ -182,6 +195,12 @@ func (s *Server) handleZomorodAdminAppearance(w http.ResponseWriter, r *http.Req
 	flags["subscription_page_template"] = false
 	overrides["template_defaults"], _ = json.Marshal(flags)
 	overrides["subscription_page_template"], _ = json.Marshal(name)
+	if desired.InheritGlobalTheme != nil {
+		inherit = *desired.InheritGlobalTheme
+	} else {
+		inherit = false
+	}
+	overrides[userapp.ZomorodInheritThemeKey], _ = json.Marshal(inherit)
 	encoded, e := json.Marshal(overrides)
 	if e != nil {
 		rollback()
@@ -201,5 +220,6 @@ func (s *Server) handleZomorodAdminAppearance(w http.ResponseWriter, r *http.Req
 		return
 	}
 	next, _ := readZomorod(out)
+	scopedZomorodRevision(&next, inherit)
 	writeJSON(w, 200, next)
 }

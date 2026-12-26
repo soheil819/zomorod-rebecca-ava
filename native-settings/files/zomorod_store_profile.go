@@ -4,6 +4,7 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"fmt"
+	userapp "github.com/rebeccapanel/rebecca/internal/app/user"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -136,6 +137,9 @@ func editNamespaceStore(id int64, m map[string]json.RawMessage, dir string, stor
 	}
 	m["template_defaults"], _ = json.Marshal(flags)
 	m["subscription_page_template"], _ = json.Marshal(name)
+	if _, ok := m[userapp.ZomorodInheritThemeKey]; !ok && selected != name {
+		m[userapp.ZomorodInheritThemeKey], _ = json.Marshal(true)
+	}
 	return func() {
 		if previous != nil {
 			_ = zomorodAtomicWrite(target, previous, previousMode)
