@@ -4,16 +4,18 @@ Independent subscription-page template ported from [Zomorod-Ava](https://github.
 
 ## One-line installation
 
-Run on the Rebecca **panel host**, not a node. Requires Bash, Python 3 and curl. Enter the panel origin and full-access API key when prompted (hidden, not stored). The installer pins the preview tag, verifies assets by SHA-256, preserves existing configuration, creates a rollback snapshot and activates only the subscription page via Rebecca's native settings API. No restart.
+Run on the Rebecca **panel host**, not a node. Keep the loopback origin when using a self-signed HTTPS certificate. Choose administrator login or a valid API token (credentials are hidden and not retained). The installer now offers full native controls by default. A stock binary must be rebuilt from your authorized matching-version Rebecca source checkout (Git, Go and npm required), or use a privately built compatible gateway binary. No private Rebecca source or binary is distributed. Take a verified panel backup before native deployment.
 
 ```bash
-tmp=$(mktemp) && curl -fsSL "https://raw.githubusercontent.com/soheil819/zomorod-rebecca-ava/v0.1.4-preview/install.sh" -o "$tmp" && sudo bash "$tmp"
+tmp=$(mktemp) && curl -fsSL "https://raw.githubusercontent.com/soheil819/zomorod-rebecca-ava/v0.1.5-preview/install.sh" -o "$tmp" && sudo bash "$tmp"
 ```
+
+HTML activation is restart-free. Native installation checks the pinned package SHA-256, builds in a temporary checkout, tests the integration, saves the previous gateway, restarts Rebecca once, and restores the previous gateway if health/native API verification fails. Use `--native-source /path/to/authorized/rebecca` or `--native-binary /path/to/rebecca-server --native-sha256 HASH`. Choose `--template-only` to activate HTML without changing the gateway.
 
 For file-only staging:
 
 ```bash
-tmp=$(mktemp) && curl -fsSL "https://raw.githubusercontent.com/soheil819/zomorod-rebecca-ava/v0.1.4-preview/install.sh" -o "$tmp" && sudo bash "$tmp" --files-only
+tmp=$(mktemp) && curl -fsSL "https://raw.githubusercontent.com/soheil819/zomorod-rebecca-ava/v0.1.5-preview/install.sh" -o "$tmp" && sudo bash "$tmp" --files-only
 ```
 
 Use the reported custom templates directory in Settings → Subscriptions. Turn off Use default only for Subscription Page Template; select `subscription/zomorod-rebecca-0.1.1-preview.html`. Existing per-admin overrides are not changed. For Docker/path mappings see `--data-dir --templates-dir --panel-templates-dir`. Remote API authentication requires HTTPS with valid TLS; plain HTTP is permitted only on loopback. Rollback uses `--rollback /path/to/settings-backup.json`, refuses conflicts and preserves the other settings. Use `--dry-run` before activation.
@@ -27,7 +29,7 @@ Use the reported custom templates directory in Settings → Subscriptions. Turn 
 
 ## Native appearance settings in Rebecca (new in 0.1.2)
 
-With the optional native integration enabled, System → Settings → Subscriptions includes a Zomorod appearance card. Layout, palette/custom colors, default language, brand/support, section visibility, announcement scheduling and custom application list can be saved directly, without restarting for subsequent appearance changes. Existing customized 0.1.1 templates are preserved during upgrade. A stock Rebecca installation does not gain a new panel page from an HTML-only install: apply the original [native-settings module](native-settings/README.md) to your own authorized source checkout, rebuild and deploy via Rebecca's documented workflow. No private Rebecca source or binary is included. The ordinary template installer and offline studio remain available.
+With the optional native integration enabled, System → Settings → Subscriptions includes a Zomorod appearance card. Layout, palette/custom colors, default language, brand/support, section visibility, announcement scheduling and custom application list can be saved directly, without restarting for subsequent appearance changes. Existing customized 0.1.1 templates are preserved during upgrade. A stock Rebecca installation does not gain a new panel page from an HTML-only install: use the full native mode in the one-line installer, or apply the original [native-settings module](native-settings/README.md) to your own authorized matching-version source checkout. No private Rebecca source or binary is included. The ordinary template installer and offline studio remain available.
 
 ## Private admin subscription namespace and appearance (new in 0.1.3)
 

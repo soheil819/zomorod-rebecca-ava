@@ -8,24 +8,26 @@
 
 ## نصب تک‌خطی
 
-روی سرور پنل Rebecca (نه نود)، این دستور را اجرا کنید. به Bash، Python 3 و curl نیاز دارید. در پایان، URL پنل و کلید API ادمین Full Access را وارد کنید؛ کلید در ترمینال پنهان است و ذخیره نمی‌شود.
+روی سرور پنل Rebecca (نه نود)، این دستور را اجرا کنید. آدرس پیش‌فرض لوکال پنل را نگه دارید و با نام کاربری/رمز ادمین Full Access یا کلید API معتبر وارد شوید. نصب کامل بومی به‌صورت پیش‌فرض پیشنهاد می‌شود؛ اگر Gateway از قبل افزونه بومی را ندارد، مسیر checkout مجاز و هم‌نسخه Rebecca (با Go، npm و Git) یا باینری خصوصیِ ساخته‌شده از همان سورس لازم است. هیچ سورس یا باینری خصوصی ربکا در انتشار عمومی قرار ندارد.
 
 </div>
 
 ```bash
-tmp=$(mktemp) && curl -fsSL "https://raw.githubusercontent.com/soheil819/zomorod-rebecca-ava/v0.1.4-preview/install.sh" -o "$tmp" && sudo bash "$tmp"
+tmp=$(mktemp) && curl -fsSL "https://raw.githubusercontent.com/soheil819/zomorod-rebecca-ava/v0.1.5-preview/install.sh" -o "$tmp" && sudo bash "$tmp"
 ```
 
 <div dir="rtl" align="right">
 
-> پیش‌نمایش 0.1.4: قبل از استفاده عمومی، روی ساب آزمایشی بررسی کنید. نصب‌کننده ابتدا فایل‌ها را با SHA-256 بررسی می‌کند، تنظیم قبلی را ذخیره می‌کند و تنها فیلدهای صفحه اشتراک را از API رسمی Rebecca تغییر می‌دهد. **سرویس‌ها ریستارت نمی‌شوند** و قالب‌های Clash، Sing-box، Xray، تنظیمات نود یا کاربران تغییر نمی‌کنند. تنظیمات اختصاصی ادمین‌ها حفظ می‌شوند.
+> پیش‌نمایش 0.1.5: نصب HTML بدون ریستارت است. برای نصب کامل، کد اصلی زمرد با SHA-256 بررسی می‌شود، از سورس مجاز و هم‌نسخه ربکا build گرفته می‌شود، Gateway قبلی برای بازگشت ذخیره می‌شود و فقط سرویس Rebecca یک‌بار ریستارت می‌شود. در صورت شکست بررسی سلامت، باینری قبلی بازمی‌گردد. پیش از نصب کامل، بکاپ معتبر پنل بگیرید. تنظیمات اختصاصی ادمین‌ها حفظ می‌شوند.
+
+گزینه‌های نصب کامل: `--native-source /path/to/authorized/rebecca` یا `--native-binary /path/to/rebecca-server --native-sha256 HASH`. برای نصب فقط HTML و بدون ریستارت، `--template-only` را انتخاب کنید. اگر TLS خودامضاست، از آدرس پیش‌فرض لوکال استفاده کنید. خطای 401 یعنی توکن نامعتبر است؛ گزینه ورود ادمین را انتخاب کنید.
 
 ### نصب فقط فایل‌ها (بدون تغییر پنل)
 
 </div>
 
 ```bash
-tmp=$(mktemp) && curl -fsSL "https://raw.githubusercontent.com/soheil819/zomorod-rebecca-ava/v0.1.4-preview/install.sh" -o "$tmp" && sudo bash "$tmp" --files-only
+tmp=$(mktemp) && curl -fsSL "https://raw.githubusercontent.com/soheil819/zomorod-rebecca-ava/v0.1.5-preview/install.sh" -o "$tmp" && sudo bash "$tmp" --files-only
 ```
 
 <div dir="rtl" align="right">
@@ -82,7 +84,7 @@ subscription/zomorod-rebecca-0.1.1-preview.html
 </div>
 
 ```bash
-tmp=$(mktemp) && curl -fsSL "https://raw.githubusercontent.com/soheil819/zomorod-rebecca-ava/v0.1.4-preview/install.sh" -o "$tmp" && sudo bash "$tmp" --rollback /path/to/settings-backup.json
+tmp=$(mktemp) && curl -fsSL "https://raw.githubusercontent.com/soheil819/zomorod-rebecca-ava/v0.1.5-preview/install.sh" -o "$tmp" && sudo bash "$tmp" --rollback /path/to/settings-backup.json
 ```
 
 <div dir="rtl" align="right">

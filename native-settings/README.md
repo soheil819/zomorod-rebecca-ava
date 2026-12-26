@@ -2,6 +2,10 @@
 
 This opt-in add-on contains only original Zomorod integration code. It does **not** contain a Rebecca checkout, compiled Rebecca binary, credentials, or data. It was designed and tested against Rebecca 1.14.0's Go/React integration points; other versions may be incompatible and the source installer stops if the expected entry points differ.
 
+## Full native one-line installer (0.1.5)
+
+Run the main installer with `--native-source /path/to/authorized/rebecca` on a binary/systemd installation with the same source version. The installer will build and test in a temporary checkout, preserve the old gateway, restart Rebecca once, verify the authenticated native API, and roll back the gateway on failure. Or supply a locally built and authorized gateway using `--native-binary /path/to/rebecca-server --native-sha256 HASH`. Prepare a verified database/files backup first. Only the standard binary service is supported by automated deployment; Docker and other layouts require manual deployment. No private source or binary is published.
+
 ## Install or upgrade on your own source checkout
 
 1. Install the template using this project's pinned `install.sh` (or keep the already active 0.1.1 template). The template filename remains stable intentionally: `subscription/zomorod-rebecca-0.1.1-preview.html`.

@@ -10,3 +10,6 @@ rebecca/studio.html
 rebecca/preview/
 rebecca/*.log
 *.tmp
+
+__pycache__/
+*.pyc
