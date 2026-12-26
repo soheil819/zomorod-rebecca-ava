@@ -1,0 +1,229 @@
+{
+  "brand": {
+    "name": "PasarGuard",
+    "tagline": "Защита от цензуры"
+  },
+  "dashboard": {
+    "title": "Панель пользователя",
+    "loading": "Загрузка данных пользователя...",
+    "error": "Ошибка загрузки данных"
+  },
+  "userInfo": {
+    "title": "Информация о пользователе",
+    "username": "Имя пользователя",
+    "status": "Статус",
+    "usedTraffic": "Использованный трафик",
+    "expireDate": "Дата истечения",
+    "lifetimeTraffic": "Общий трафик",
+    "unlimited": "Неограниченно",
+    "noTimeLimit": "Без лимита по времени",
+    "totalLimit": "Общий лимит",
+    "used": "Использовано",
+    "lastOnline": "Последний раз онлайн",
+    "expiryDate": "Дата истечения",
+    "duration": "Продолжительность",
+    "available": "Доступно",
+    "supportUrl": "Поддержка",
+    "announcement": "Объявление",
+    "viewAnnouncement": "Просмотреть объявление"
+  },
+  "config": {
+    "title": "Ссылки конфигурации",
+    "subscriptionLink": "Ссылка подписки"
+  },
+  "usage": {
+    "title": "Статистика использования",
+    "subtitle": "История трафика и детализация по интервалам",
+    "dataPoints": "Всего точек данных",
+    "error": "Ошибка загрузки данных графика",
+    "recentActivity": "Недавняя активность",
+    "totalUsage": "Общее использование",
+    "noDataInRange": "Нет данных для выбранного диапазона",
+    "detailedTotals": "Детальные итоги трафика",
+    "periodTotal": "За период",
+    "averagePerPeriod": "Среднее за интервал",
+    "peakUsage": "Пиковый интервал",
+    "activePeriods": "Активные интервалы",
+    "breakdownTitle": "Детализация расхода",
+    "byPeriod": "По интервалам",
+    "byNode": "По узлам",
+    "nodeLabel": "Узел {{id}}",
+    "currentCycle": "Текущий цикл",
+    "previousCycles": "Предыдущие циклы",
+    "allTimeLabel": "За всё время",
+    "resetStrategy": "Сброс квоты",
+    "reset": {
+      "no_reset": "Без автосброса",
+      "day": "Ежедневный сброс",
+      "week": "Еженедельный сброс",
+      "month": "Ежемесячный сброс",
+      "year": "Ежегодный сброс"
+    }
+  },
+  "devices": {
+    "title": "Устройства и сеансы",
+    "subtitle": "Официальные данные подписки",
+    "accountActivity": "Последняя активность аккаунта",
+    "registeredCount": "Зарегистрировано: {{count}}",
+    "registeredLabel": "Зарегистрированные устройства",
+    "registeredTag": "Зарегистрировано",
+    "unavailableBadge": "Не передаётся",
+    "unavailableTitle": "Список подключённых устройств недоступен",
+    "unavailableBody": "Rebecca сообщает число активных подключений, если оно доступно, но не список устройств.",
+    "endpoints": "Активные подключения: {{count}}"
+  },
+  "common": {
+    "loading": "Загрузка...",
+    "error": "Произошла ошибка"
+  },
+  "theme": {
+    "toggle": "Переключить тему",
+    "light": "Светлая",
+    "dark": "Тёмная",
+    "system": "Системная"
+  },
+  "timeRange": {
+    "1h": "1ч",
+    "12h": "12ч",
+    "24h": "24ч",
+    "7d": "7 дней",
+    "30d": "30 дней",
+    "90d": "90 дней"
+  },
+  "online": "Онлайн",
+  "notConnectedYet": "Ещё не подключено",
+  "expires": "Истекает через",
+  "expired": "Истекло",
+  "remaining": "Осталось трафик",
+  "time": {
+    "ago": "назад",
+    "second": "секунда",
+    "seconds": "секунд",
+    "min": "мин",
+    "mins": "мин",
+    "hour": "час",
+    "hours": "часов",
+    "day": "день",
+    "days": "дней",
+    "month": "месяц",
+    "months": "месяцев",
+    "year": "год",
+    "years": "лет"
+  },
+  "qr": {
+    "title": "QR-код",
+    "show": "QR-код",
+    "copy": "Копировать ссылку",
+    "copied": "Скопировано!",
+    "close": "Закрыть",
+    "error": "Не удалось создать QR-код",
+    "tooLong": "Ссылка слишком длинная для QR-кода",
+    "useCopy": "Пожалуйста, используйте кнопку копирования ниже",
+    "format": "Формат QR-кода",
+    "config": "Конфиг"
+  },
+  "configActions": {
+    "copyConfig": "Копировать конфиг",
+    "copyBase64": "Копировать Base64",
+    "downloadWireGuard": "Скачать WireGuard",
+    "downloadStarted": "Загрузка началась",
+    "downloadFailed": "Не удалось скачать конфиг"
+  },
+  "clipboard": {
+    "copied": "Скопировано в буфер обмена!",
+    "failed": "Не удалось скопировать",
+    "notSupported": "Буфер обмена не поддерживается"
+  },
+  "status": {
+    "active": "Активен",
+    "disabled": "Отключён",
+    "limited": "Ограничен",
+    "expired": "Истёк",
+    "on_hold": "Приостановлен"
+  },
+  "apps": {
+    "title": "Приложения",
+    "import": "Импорт",
+    "download": "Скачать",
+    "recommended": "Рекомендовано",
+    "viewDetails": "Подробнее",
+    "description": "Описание",
+    "copyAll": "Копировать все конфиги",
+    "copyAllSuccess": "Все конфиги скопированы!",
+    "currentOS": "Ваша ОС",
+    "platform": {
+      "ios": "iOS",
+      "android": "Android",
+      "windows": "Windows",
+      "macos": "macOS",
+      "linux": "Linux",
+      "appletv": "Apple TV",
+      "androidtv": "Android TV",
+      "other": "Другое"
+    }
+  },
+  "pro": {
+    "brand": "Zomorod",
+    "personalSpace": "ЛИЧНОЕ ПРОСТРАНСТВО",
+    "mySubscription": "Моя подписка",
+    "serviceOverview": "Обзор сервиса",
+    "accountDetails": "Данные подписки",
+    "connectTitle": "Готовы подключиться?",
+    "getStarted": "ТРИ ПРОСТЫХ ШАГА",
+    "connectDescription": "Одна ссылка для всех серверов. Добавьте её в приложение, чтобы получать обновления конфигураций.",
+    "copySubscription": "Скопировать ссылку",
+    "copyStep": "Скопируйте ссылку",
+    "openStep": "Откройте приложение",
+    "importStep": "Добавьте подписку",
+    "refresh": "Обновить",
+    "retry": "Повторить",
+    "synced": "Данные обновлены",
+    "syncing": "Обновление…",
+    "offline": "Нет сети. Показаны последние полученные данные.",
+    "stale": "Не удалось обновить. Показаны предыдущие данные.",
+    "unavailable": "Не удалось загрузить подписку. Проверьте сеть и ссылку.",
+    "startsOnUse": "Срок начнётся при подключении",
+    "createdAt": "Подписка создана",
+    "nextPlan": "Следующий тариф",
+    "appsDescription": "Выберите приложение для вашего устройства",
+    "connectionCount": "Конфигураций в подписке: {{count}}",
+    "searchConfigs": "Поиск по имени или серверу…",
+    "filterProtocol": "Фильтр протокола",
+    "allProtocols": "Все",
+    "noMatches": "Подходящих конфигураций нет.",
+    "configuration": "Конфигурация подписки",
+    "testInApp": "Проверьте задержку в VPN-приложении. Браузер не измеряет реальную задержку конфигурации.",
+    "configError": "Не удалось загрузить конфигурации. Ссылка подписки доступна.",
+    "description": {
+      "active": "Данные сервиса и способы подключения в одном месте.",
+      "disabled": "Сервис отключён. Обратитесь в поддержку.",
+      "limited": "Трафик исчерпан. Продлите подписку.",
+      "expired": "Срок подписки истёк.",
+      "on_hold": "Подписка начнётся при первом подключении."
+    }
+  },
+  "rebecca": {
+    "title": "VPN-файлы и ручные профили",
+    "description": "Профили Rebecca",
+    "download": "Скачать профиль",
+    "reveal": "Показать или скрыть секрет",
+    "note": "PPTP устарел и небезопасен. Импортируйте другие профили в совместимое приложение.",
+    "fields": {
+      "server": "Server",
+      "address": "Address",
+      "port": "Port",
+      "username": "Username",
+      "password": "Password",
+      "ipsec_psk": "IPsec PSK",
+      "auth_mode": "Authentication",
+      "ike_port": "IKE port",
+      "natt_port": "NAT-T port",
+      "tunnel_port": "Tunnel port",
+      "dns": "DNS",
+      "client_address": "Client address",
+      "server_address": "Server address",
+      "mtu": "MTU",
+      "ttl": "TTL"
+    }
+  }
+}

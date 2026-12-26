@@ -1,0 +1,36 @@
+# Zomorod Ava for Rebecca 💎
+
+Independent subscription-page template ported from [Zomorod-Ava](https://github.com/soheil819/zomorod-ava), originally created by [PEDIHS](https://github.com/PEDIHS/zomorod-template). This is an independent preview, not an official Rebecca release. Upstream design and code credit belongs to the original authors.
+
+## One-line installation
+
+Run on the Rebecca **panel host**, not a node. Requires Bash, Python 3 and curl. Enter the panel origin and full-access API key when prompted (hidden, not stored). The installer pins the preview tag, verifies assets by SHA-256, preserves existing configuration, creates a rollback snapshot and activates only the subscription page via Rebecca's native settings API. No restart.
+
+```bash
+tmp=$(mktemp) && curl -fsSL "https://raw.githubusercontent.com/soheil819/zomorod-rebecca/v0.1.0-preview/install.sh" -o "$tmp" && sudo bash "$tmp"
+```
+
+For file-only staging:
+
+```bash
+tmp=$(mktemp) && curl -fsSL "https://raw.githubusercontent.com/soheil819/zomorod-rebecca/v0.1.0-preview/install.sh" -o "$tmp" && sudo bash "$tmp" --files-only
+```
+
+Use the reported custom templates directory in Settings → Subscriptions. Turn off Use default only for Subscription Page Template; select `subscription/zomorod-rebecca-0.1.0-preview.html`. Existing per-admin overrides are not changed. For Docker/path mappings see `--data-dir --templates-dir --panel-templates-dir`. Remote API authentication requires HTTPS with valid TLS; plain HTTP is permitted only on loopback. Rollback uses `--rollback /path/to/settings-backup.json`, refuses conflicts and preserves the other settings. Use `--dry-run` before activation.
+
+## Features
+- Original, Neon, Atlas and Glass layouts, six palettes/custom colors, light/dark; Persian, English, Russian, Chinese.
+- Usage history 24h / 7 / 30 / 90 days, node breakdown, native active endpoint count (not fabricated device identities).
+- Share links and QR, search and protocol filters. Native VPN download and manual profile fields for OpenVPN, WireGuard, AmneziaWG, SSTP, L2TP/IPsec, PPTP, IKEv2, AnyConnect, GRE.
+- Offline studio configures brand/support, layout/color, language, section visibility, announcement schedule and app list; exports independently renderable HTML.
+- No PasarGuard dependencies. Native client subscription formats are untouched.
+
+## Preview & limitations
+![Glass](screenshots/glass-desktop.png)
+![Studio](screenshots/studio.png)
+
+Tested: TypeScript/Vite, actual Rebecca Pongo2 renderer, four layouts × desktop/mobile, synthetic usage and profile fixtures, real read-only subscription API contract, studio export, seven installer tests. Live VPN sessions and native Web Push have not been verified. Latency is not invented.
+
+Build with `bun install --frozen-lockfile` (or install npm dependencies), then `npm run build`; generated HTML in `rebecca/`. Release-ready pinned assets live in `prebuilt/`. Test installer with `python3 tests/test_installer.py`; test browser using `npm test` (update Chrome executable path for other OSes). Start isolated local preview with `node scripts/preview-rebecca.mjs`, then open `http://127.0.0.1:54182/studio`.
+
+No real subscription secrets or private upstream files are included.

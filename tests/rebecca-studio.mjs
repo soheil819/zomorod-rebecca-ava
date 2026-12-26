@@ -1,0 +1,10 @@
+import {chromium} from 'playwright';
+import {readFile,mkdir} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+const browser=await chromium.launch({headless:true,executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});
+try{const page=await browser.newPage({viewport:{width:1200,height:900},acceptDownloads:true});const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('http://127.0.0.1:54182/studio',{waitUntil:'domcontentloaded'});
+await page.locator('[data-mode=glass].layout').click();await page.locator('#brand').fill('زمرد ربکا <safe>');await page.locator('#support').fill('@example');await page.locator('#apps').uncheck();await page.locator('#wireguard').uncheck();await page.locator('#lang').selectOption('en');await page.locator('#mode').selectOption('scheduled');await page.locator('#times').fill('09:00,21:30');
+assert.equal(await page.locator('#preview').getAttribute('data-mode'),'glass');
+const download=page.waitForEvent('download');await page.locator('#export').click();const file=await download;await file.saveAs('rebecca/preview/studio-exported-test.html');
+const html=await readFile('rebecca/preview/studio-exported-test.html','utf8');const match=html.match(/<script id="rebecca-theme">window.__REBECCA_THEME_CONFIG__=(.*?);<\/script>/s);assert.ok(match);const cfg=JSON.parse(match[1]);assert.equal(cfg.headers['x-zomorod-theme-layout'],'glass');assert.equal(cfg.headers['x-zomorod-show-apps'],'false');assert.equal(cfg.headers['x-zomorod-show-wireguard'],'false');assert.equal(cfg.headers['x-zomorod-announcement-times'],'09:00,21:30');assert.ok(html.includes('data-zomorod-default-lang="en"'));assert.equal(Buffer.from(cfg.headers['x-zomorod-store-name-b64'],'base64').toString('utf8'),'زمرد ربکا <safe>');assert.equal(Buffer.from(cfg.headers['x-zomorod-support-id-b64'],'base64').toString(),'https://t.me/example');assert.deepEqual(errors,[]);await page.screenshot({path:'rebecca/preview/studio.png',fullPage:false});console.log('PASS studio: theme, brand, support, toggles, scheduled announcements, language and exported file');
+}finally{await browser.close();}

@@ -1,0 +1,229 @@
+{
+  "brand": {
+    "name": "PasarGuard",
+    "tagline": "抵抗审查"
+  },
+  "dashboard": {
+    "title": "用户仪表板",
+    "loading": "正在加载用户数据...",
+    "error": "加载用户数据时出错"
+  },
+  "userInfo": {
+    "title": "用户信息",
+    "username": "用户名",
+    "status": "状态",
+    "usedTraffic": "已用流量",
+    "expireDate": "到期日期",
+    "lifetimeTraffic": "总流量",
+    "unlimited": "无限制",
+    "noTimeLimit": "无时间限制",
+    "totalLimit": "总限制",
+    "used": "已使用",
+    "lastOnline": "最后在线",
+    "expiryDate": "到期日期",
+    "duration": "时长",
+    "available": "可用",
+    "supportUrl": "支持",
+    "announcement": "公告",
+    "viewAnnouncement": "查看公告"
+  },
+  "config": {
+    "title": "配置链接",
+    "subscriptionLink": "订阅链接"
+  },
+  "usage": {
+    "title": "使用统计",
+    "subtitle": "流量历史与分时段明细",
+    "dataPoints": "总数据点",
+    "error": "加载图表数据时出错",
+    "recentActivity": "最近活动",
+    "totalUsage": "总使用量",
+    "noDataInRange": "所选范围内没有数据",
+    "detailedTotals": "流量汇总明细",
+    "periodTotal": "所选周期",
+    "averagePerPeriod": "活跃均值",
+    "peakUsage": "峰值时段",
+    "activePeriods": "活跃时段",
+    "breakdownTitle": "流量明细",
+    "byPeriod": "按时段",
+    "byNode": "按节点",
+    "nodeLabel": "节点 {{id}}",
+    "currentCycle": "当前周期",
+    "previousCycles": "历史周期",
+    "allTimeLabel": "累计总量",
+    "resetStrategy": "流量重置",
+    "reset": {
+      "no_reset": "不自动重置",
+      "day": "每日重置",
+      "week": "每周重置",
+      "month": "每月重置",
+      "year": "每年重置"
+    }
+  },
+  "devices": {
+    "title": "设备与会话",
+    "subtitle": "来自订阅接口的权威状态",
+    "accountActivity": "账户最近活动",
+    "registeredCount": "已登记 {{count}} 台",
+    "registeredLabel": "已登记设备",
+    "registeredTag": "已登记",
+    "unavailableBadge": "未提供",
+    "unavailableTitle": "无法获取单台设备会话列表",
+    "unavailableBody": "Rebecca 在可用时报告活动端点数量，但订阅 API 不提供设备身份列表。",
+    "endpoints": "活动端点：{{count}}"
+  },
+  "common": {
+    "loading": "正在加载...",
+    "error": "发生错误"
+  },
+  "theme": {
+    "toggle": "切换主题",
+    "light": "浅色",
+    "dark": "深色",
+    "system": "系统"
+  },
+  "timeRange": {
+    "1h": "1小时",
+    "12h": "12小时",
+    "24h": "24小时",
+    "7d": "7天",
+    "30d": "30天",
+    "90d": "90天"
+  },
+  "online": "在线",
+  "notConnectedYet": "尚未连接",
+  "expires": "到期时间",
+  "expired": "已过期",
+  "remaining": "剩余流量",
+  "time": {
+    "ago": "前",
+    "second": "秒",
+    "seconds": "秒",
+    "min": "分钟",
+    "mins": "分钟",
+    "hour": "小时",
+    "hours": "小时",
+    "day": "天",
+    "days": "天",
+    "month": "个月",
+    "months": "个月",
+    "year": "年",
+    "years": "年"
+  },
+  "qr": {
+    "title": "二维码",
+    "show": "二维码",
+    "copy": "复制链接",
+    "copied": "已复制！",
+    "close": "关闭",
+    "error": "无法生成二维码",
+    "tooLong": "链接过长，无法生成二维码",
+    "useCopy": "请使用下方的复制按钮",
+    "format": "二维码格式",
+    "config": "配置"
+  },
+  "configActions": {
+    "copyConfig": "复制配置",
+    "copyBase64": "复制 Base64",
+    "downloadWireGuard": "下载 WireGuard",
+    "downloadStarted": "已开始下载",
+    "downloadFailed": "下载配置失败"
+  },
+  "clipboard": {
+    "copied": "已复制到剪贴板！",
+    "failed": "复制失败",
+    "notSupported": "不支持剪贴板"
+  },
+  "status": {
+    "active": "激活",
+    "disabled": "已禁用",
+    "limited": "受限",
+    "expired": "已过期",
+    "on_hold": "暂停"
+  },
+  "apps": {
+    "title": "应用领域",
+    "import": "导入",
+    "download": "下载",
+    "recommended": "推荐",
+    "viewDetails": "详情",
+    "description": "描述",
+    "copyAll": "复制所有配置",
+    "copyAllSuccess": "所有配置已复制！",
+    "currentOS": "您的系统",
+    "platform": {
+      "ios": "iOS",
+      "android": "Android",
+      "windows": "Windows",
+      "macos": "macOS",
+      "linux": "Linux",
+      "appletv": "Apple TV",
+      "androidtv": "Android TV",
+      "other": "其他"
+    }
+  },
+  "pro": {
+    "brand": "Zomorod",
+    "personalSpace": "您的专属空间",
+    "mySubscription": "我的订阅",
+    "serviceOverview": "服务概览",
+    "accountDetails": "订阅详情",
+    "connectTitle": "准备好连接了吗？",
+    "getStarted": "只需三个步骤",
+    "connectDescription": "一个链接包含所有服务器。将其导入应用，即可通过同一订阅获取配置更新。",
+    "copySubscription": "复制订阅链接",
+    "copyStep": "复制链接",
+    "openStep": "打开应用",
+    "importStep": "导入订阅",
+    "refresh": "刷新",
+    "retry": "重试",
+    "synced": "信息已更新",
+    "syncing": "正在更新…",
+    "offline": "网络已断开，显示最后获取的信息。",
+    "stale": "刷新失败，显示之前的信息。",
+    "unavailable": "无法加载订阅。请检查网络和订阅链接。",
+    "startsOnUse": "首次连接时开始计时",
+    "createdAt": "创建时间",
+    "nextPlan": "下个套餐",
+    "appsDescription": "选择适合您设备的应用",
+    "connectionCount": "订阅中有 {{count}} 个配置",
+    "searchConfigs": "搜索名称或服务器…",
+    "filterProtocol": "筛选协议",
+    "allProtocols": "全部",
+    "noMatches": "没有匹配的配置。",
+    "configuration": "订阅配置",
+    "testInApp": "请在 VPN 应用中测试延迟。浏览器无法测量此配置的实际延迟。",
+    "configError": "无法加载配置，订阅链接仍可使用。",
+    "description": {
+      "active": "服务信息和连接选项，尽在此处。",
+      "disabled": "服务已停用，请联系支持。",
+      "limited": "流量已用完，请续订。",
+      "expired": "订阅已到期。",
+      "on_hold": "首次连接后订阅开始计时。"
+    }
+  },
+  "rebecca": {
+    "title": "VPN 文件和手动配置",
+    "description": "Rebecca 原生配置",
+    "download": "下载配置",
+    "reveal": "显示或隐藏密码",
+    "note": "PPTP 已过时且不安全。请在兼容的 VPN 应用中导入其他配置。",
+    "fields": {
+      "server": "Server",
+      "address": "Address",
+      "port": "Port",
+      "username": "Username",
+      "password": "Password",
+      "ipsec_psk": "IPsec PSK",
+      "auth_mode": "Authentication",
+      "ike_port": "IKE port",
+      "natt_port": "NAT-T port",
+      "tunnel_port": "Tunnel port",
+      "dns": "DNS",
+      "client_address": "Client address",
+      "server_address": "Server address",
+      "mtu": "MTU",
+      "ttl": "TTL"
+    }
+  }
+}

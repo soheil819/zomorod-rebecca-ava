@@ -1,0 +1,229 @@
+{
+  "brand": {
+    "name": "PasarGuard",
+    "tagline": "Censorship Resistant"
+  },
+  "dashboard": {
+    "title": "User Dashboard",
+    "loading": "Loading user data...",
+    "error": "Error loading user data"
+  },
+  "userInfo": {
+    "title": "User Information",
+    "username": "Username",
+    "status": "Status",
+    "usedTraffic": "Used Traffic",
+    "expireDate": "Expire Date",
+    "lifetimeTraffic": "Lifetime Traffic",
+    "unlimited": "Unlimited",
+    "noTimeLimit": "No time limit",
+    "totalLimit": "Total Limit",
+    "used": "Used",
+    "lastOnline": "Last Online",
+    "expiryDate": "Expiry Date",
+    "duration": "Duration",
+    "available": "Available",
+    "supportUrl": "Support",
+    "announcement": "Announcement",
+    "viewAnnouncement": "View Announcement"
+  },
+  "config": {
+    "title": "Configuration Links",
+    "subscriptionLink": "Subscription Link"
+  },
+  "usage": {
+    "title": "Usage Statistics",
+    "subtitle": "Traffic history and interval breakdown",
+    "dataPoints": "Total Data Points",
+    "error": "Error loading chart data",
+    "recentActivity": "Recent Activity",
+    "totalUsage": "Total Usage",
+    "noDataInRange": "No data for the selected range",
+    "detailedTotals": "Detailed usage totals",
+    "periodTotal": "Selected period",
+    "averagePerPeriod": "Active average",
+    "peakUsage": "Peak interval",
+    "activePeriods": "Active intervals",
+    "breakdownTitle": "Detailed breakdown",
+    "byPeriod": "By interval",
+    "byNode": "By node",
+    "nodeLabel": "Node {{id}}",
+    "currentCycle": "Current cycle",
+    "previousCycles": "Prior cycles",
+    "allTimeLabel": "All-time cumulative",
+    "resetStrategy": "Quota reset",
+    "reset": {
+      "no_reset": "No automatic reset",
+      "day": "Resets daily",
+      "week": "Resets weekly",
+      "month": "Resets monthly",
+      "year": "Resets yearly"
+    }
+  },
+  "devices": {
+    "title": "Devices and sessions",
+    "subtitle": "Authoritative subscription status",
+    "accountActivity": "Last account activity",
+    "registeredCount": "{{count}} registered",
+    "registeredLabel": "Registered devices",
+    "registeredTag": "Registered",
+    "unavailableBadge": "Not reported",
+    "unavailableTitle": "Per-device session list unavailable",
+    "unavailableBody": "Rebecca reports active endpoint count when available; the subscription API does not provide a device identity list.",
+    "endpoints": "Active endpoints: {{count}}"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred"
+  },
+  "theme": {
+    "toggle": "Toggle theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "timeRange": {
+    "1h": "1h",
+    "12h": "12h",
+    "24h": "24h",
+    "7d": "7 days",
+    "30d": "30 days",
+    "90d": "90 days"
+  },
+  "online": "Online",
+  "notConnectedYet": "Not connected yet",
+  "expires": "Expires in",
+  "expired": "Expired",
+  "remaining": "Remaining traffic",
+  "time": {
+    "ago": "ago",
+    "second": "second",
+    "seconds": "seconds",
+    "min": "min",
+    "mins": "mins",
+    "hour": "hour",
+    "hours": "hours",
+    "day": "day",
+    "days": "days",
+    "month": "month",
+    "months": "months",
+    "year": "year",
+    "years": "years"
+  },
+  "qr": {
+    "title": "QR Code",
+    "show": "QR Code",
+    "copy": "Copy Link",
+    "copied": "Copied!",
+    "close": "Close",
+    "error": "Failed to generate QR code",
+    "tooLong": "Link is too long for QR code",
+    "useCopy": "Please use the copy button below",
+    "format": "QR code format",
+    "config": "Config"
+  },
+  "configActions": {
+    "copyConfig": "Copy Config",
+    "copyBase64": "Copy Base64",
+    "downloadWireGuard": "Download WireGuard",
+    "downloadStarted": "Download started",
+    "downloadFailed": "Failed to download config"
+  },
+  "clipboard": {
+    "copied": "Copied to clipboard!",
+    "failed": "Failed to copy",
+    "notSupported": "Clipboard not supported"
+  },
+  "status": {
+    "active": "Active",
+    "disabled": "Disabled",
+    "limited": "Limited",
+    "expired": "Expired",
+    "on_hold": "On Hold"
+  },
+  "apps": {
+    "title": "Applications",
+    "import": "Import",
+    "download": "Download",
+    "recommended": "Recommended",
+    "viewDetails": "Details",
+    "description": "Description",
+    "copyAll": "Copy All Configs",
+    "copyAllSuccess": "All configs copied to clipboard!",
+    "currentOS": "Your OS",
+    "platform": {
+      "ios": "iOS",
+      "android": "Android",
+      "windows": "Windows",
+      "macos": "macOS",
+      "linux": "Linux",
+      "appletv": "Apple TV",
+      "androidtv": "Android TV",
+      "other": "Other"
+    }
+  },
+  "pro": {
+    "brand": "Zomorod",
+    "personalSpace": "YOUR PERSONAL SPACE",
+    "mySubscription": "My subscription",
+    "serviceOverview": "Service overview",
+    "accountDetails": "Subscription details",
+    "connectTitle": "Ready to connect?",
+    "getStarted": "THREE SIMPLE STEPS",
+    "connectDescription": "One link for every server. Add it to your preferred app to receive configuration updates from the same subscription.",
+    "copySubscription": "Copy subscription link",
+    "copyStep": "Copy your link",
+    "openStep": "Open your app",
+    "importStep": "Import subscription",
+    "refresh": "Refresh",
+    "retry": "Try again",
+    "synced": "Information is up to date",
+    "syncing": "Updating…",
+    "offline": "Offline. Showing the last available information.",
+    "stale": "Could not refresh. Showing previously received information.",
+    "unavailable": "This subscription could not be loaded. Check your connection and subscription link.",
+    "startsOnUse": "Starts on first connection",
+    "createdAt": "Account created",
+    "nextPlan": "Next plan",
+    "appsDescription": "Choose the right app for your device",
+    "connectionCount": "{{count}} configurations in this subscription",
+    "searchConfigs": "Search name or server…",
+    "filterProtocol": "Filter protocol",
+    "allProtocols": "All",
+    "noMatches": "No configurations match your search.",
+    "configuration": "Subscription configuration",
+    "testInApp": "Test latency in your VPN app. Browsers cannot measure the actual latency of this configuration.",
+    "configError": "Configurations could not be loaded. Your subscription link is still available.",
+    "description": {
+      "active": "Your service details and connection options, in one place.",
+      "disabled": "This service is disabled. Contact support for help.",
+      "limited": "Your traffic allowance is depleted. Renew to continue.",
+      "expired": "This subscription has expired.",
+      "on_hold": "Your subscription starts on the first connection."
+    }
+  },
+  "rebecca": {
+    "title": "VPN files & manual profiles",
+    "description": "Native profiles from Rebecca",
+    "download": "Download profile",
+    "reveal": "Show/hide secret",
+    "note": "PPTP is legacy and insecure. Import other profiles using a compatible VPN app.",
+    "fields": {
+      "server": "Server",
+      "address": "Address",
+      "port": "Port",
+      "username": "Username",
+      "password": "Password",
+      "ipsec_psk": "IPsec PSK",
+      "auth_mode": "Authentication",
+      "ike_port": "IKE port",
+      "natt_port": "NAT-T port",
+      "tunnel_port": "Tunnel port",
+      "dns": "DNS",
+      "client_address": "Client address",
+      "server_address": "Server address",
+      "mtu": "MTU",
+      "ttl": "TTL"
+    }
+  }
+}
