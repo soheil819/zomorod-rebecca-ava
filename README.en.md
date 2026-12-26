@@ -7,13 +7,13 @@ Independent subscription-page template ported from [Zomorod-Ava](https://github.
 Run on the Rebecca **panel host**, not a node. Requires Bash, Python 3 and curl. Enter the panel origin and full-access API key when prompted (hidden, not stored). The installer pins the preview tag, verifies assets by SHA-256, preserves existing configuration, creates a rollback snapshot and activates only the subscription page via Rebecca's native settings API. No restart.
 
 ```bash
-tmp=$(mktemp) && curl -fsSL "https://raw.githubusercontent.com/soheil819/zomorod-rebecca-ava/v0.1.1-preview/install.sh" -o "$tmp" && sudo bash "$tmp"
+tmp=$(mktemp) && curl -fsSL "https://raw.githubusercontent.com/soheil819/zomorod-rebecca-ava/v0.1.2-preview/install.sh" -o "$tmp" && sudo bash "$tmp"
 ```
 
 For file-only staging:
 
 ```bash
-tmp=$(mktemp) && curl -fsSL "https://raw.githubusercontent.com/soheil819/zomorod-rebecca-ava/v0.1.1-preview/install.sh" -o "$tmp" && sudo bash "$tmp" --files-only
+tmp=$(mktemp) && curl -fsSL "https://raw.githubusercontent.com/soheil819/zomorod-rebecca-ava/v0.1.2-preview/install.sh" -o "$tmp" && sudo bash "$tmp" --files-only
 ```
 
 Use the reported custom templates directory in Settings → Subscriptions. Turn off Use default only for Subscription Page Template; select `subscription/zomorod-rebecca-0.1.1-preview.html`. Existing per-admin overrides are not changed. For Docker/path mappings see `--data-dir --templates-dir --panel-templates-dir`. Remote API authentication requires HTTPS with valid TLS; plain HTTP is permitted only on loopback. Rollback uses `--rollback /path/to/settings-backup.json`, refuses conflicts and preserves the other settings. Use `--dry-run` before activation.
@@ -24,6 +24,10 @@ Use the reported custom templates directory in Settings → Subscriptions. Turn 
 - Share links and QR, search and protocol filters. Native VPN download and manual profile fields for OpenVPN, WireGuard, AmneziaWG, SSTP, L2TP/IPsec, PPTP, IKEv2, AnyConnect, GRE.
 - Offline studio configures brand/support, layout/color, language, section visibility, announcement schedule and app list; exports independently renderable HTML.
 - No PasarGuard dependencies. Native client subscription formats are untouched.
+
+## Native appearance settings in Rebecca (new in 0.1.2)
+
+With the optional native integration enabled, System → Settings → Subscriptions includes a Zomorod appearance card. Layout, palette/custom colors, default language, brand/support, section visibility, announcement scheduling and custom application list can be saved directly, without restarting for subsequent appearance changes. Existing customized 0.1.1 templates are preserved during upgrade. A stock Rebecca installation does not gain a new panel page from an HTML-only install: apply the original [native-settings module](native-settings/README.md) to your own authorized source checkout, rebuild and deploy via Rebecca's documented workflow. No private Rebecca source or binary is included. The ordinary template installer and offline studio remain available.
 
 ## Preview & limitations
 ![Glass](screenshots/glass-desktop.png)

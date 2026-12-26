@@ -9,10 +9,11 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from urllib.request import build_opener, ProxyHandler, HTTPSHandler, HTTPRedirectHandler, Request
 
-VERSION='0.1.1-preview'
+VERSION='0.1.2-preview'
+TEMPLATE_VERSION='0.1.1-preview'
 RELEASE='https://raw.githubusercontent.com/soheil819/zomorod-rebecca-ava/v'+VERSION+'/prebuilt/'
 HASHES={'index.html': '6a4141bbaa977b0c883e3a5cc0447f77225d3d71fb58099863e5664ca96c8794', 'studio.html': 'c02f02ad9acba43d19c5d7a18efa39acb237b17ffd37954bd7f02520f284cb15'}
-NAME='subscription/zomorod-rebecca-'+VERSION+'.html'
+NAME='subscription/zomorod-rebecca-'+TEMPLATE_VERSION+'.html'
 KEY='subscription_page_template'
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs): return None
@@ -127,7 +128,11 @@ def main():
     if args.dry_run:print('Dry run complete; no files or settings changed.');return
     if not args.files_only and not args.yes:
         if input('Activate globally via Rebecca API? Existing per-admin overrides remain untouched. [y/N]: ').lower()!='y':die('Cancelled. Use --files-only to stage.')
-    atomic_file(template,data,dir_mode=0o755); atomic_file(studio_path,studio)
+    # Keep an already-selected customized Zomorod template when upgrading the settings add-on.
+    if current and current.get(KEY)==NAME and not current.get('template_defaults',{}).get(KEY,True) and template.is_file() and not template.is_symlink() and template.stat().st_size<=4*1024*1024 and b'<script id="rebecca-theme">' in template.read_bytes():
+        print('Existing active Zomorod template preserved (including appearance settings).')
+    else: atomic_file(template,data,dir_mode=0o755)
+    atomic_file(studio_path,studio)
     if args.files_only:
         print('Files installed. In Rebecca Settings → Subscriptions, select custom directory above, turn off Use default only for Subscription Page Template and enter '+NAME)
         print('Studio file:',studio_path);return

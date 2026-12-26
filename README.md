@@ -13,19 +13,19 @@
 </div>
 
 ```bash
-tmp=$(mktemp) && curl -fsSL "https://raw.githubusercontent.com/soheil819/zomorod-rebecca-ava/v0.1.1-preview/install.sh" -o "$tmp" && sudo bash "$tmp"
+tmp=$(mktemp) && curl -fsSL "https://raw.githubusercontent.com/soheil819/zomorod-rebecca-ava/v0.1.2-preview/install.sh" -o "$tmp" && sudo bash "$tmp"
 ```
 
 <div dir="rtl" align="right">
 
-> پیش‌نمایش 0.1.1: قبل از استفاده عمومی، روی ساب آزمایشی بررسی کنید. نصب‌کننده ابتدا فایل‌ها را با SHA-256 بررسی می‌کند، تنظیم قبلی را ذخیره می‌کند و تنها فیلدهای صفحه اشتراک را از API رسمی Rebecca تغییر می‌دهد. **سرویس‌ها ریستارت نمی‌شوند** و قالب‌های Clash، Sing-box، Xray، تنظیمات نود یا کاربران تغییر نمی‌کنند. تنظیمات اختصاصی ادمین‌ها حفظ می‌شوند.
+> پیش‌نمایش 0.1.2: قبل از استفاده عمومی، روی ساب آزمایشی بررسی کنید. نصب‌کننده ابتدا فایل‌ها را با SHA-256 بررسی می‌کند، تنظیم قبلی را ذخیره می‌کند و تنها فیلدهای صفحه اشتراک را از API رسمی Rebecca تغییر می‌دهد. **سرویس‌ها ریستارت نمی‌شوند** و قالب‌های Clash، Sing-box، Xray، تنظیمات نود یا کاربران تغییر نمی‌کنند. تنظیمات اختصاصی ادمین‌ها حفظ می‌شوند.
 
 ### نصب فقط فایل‌ها (بدون تغییر پنل)
 
 </div>
 
 ```bash
-tmp=$(mktemp) && curl -fsSL "https://raw.githubusercontent.com/soheil819/zomorod-rebecca-ava/v0.1.1-preview/install.sh" -o "$tmp" && sudo bash "$tmp" --files-only
+tmp=$(mktemp) && curl -fsSL "https://raw.githubusercontent.com/soheil819/zomorod-rebecca-ava/v0.1.2-preview/install.sh" -o "$tmp" && sudo bash "$tmp" --files-only
 ```
 
 <div dir="rtl" align="right">
@@ -51,6 +51,12 @@ subscription/zomorod-rebecca-0.1.1-preview.html
 - اعلان متنی، برنامه‌های پیشنهادی و استودیوی آفلاین انتخاب تم و امکانات؛ بدون وابستگی به API پاسارگارد.
 - فایل‌های HTML مستقل. هیچ تغییری در خروجی کلاینت‌ها ایجاد نمی‌شود.
 
+## تنظیمات ظاهر داخل خود Rebecca (جدید در 0.1.2)
+
+برای نسخه‌هایی که افزونه Native را دارند، در System → Settings → Subscriptions کادر «تنظیمات ظاهری زمرد» نمایش داده می‌شود. تم، پالت، رنگ دلخواه، زبان، نام برند، راه پشتیبانی، نمایش بخش‌ها، زمان‌بندی اعلان و فهرست اپ‌ها به‌صورت مستقیم و بدون ریستارت ذخیره می‌شوند. تنظیمات فعال v0.1.1 در ارتقا حفظ می‌شوند.
+
+**این قابلیت صرفاً با جایگزینی فایل HTML در یک ربکای استاندارد اضافه نمی‌شود.** افزونهٔ مستقل [native-settings](native-settings/README.md) را روی سورس مجاز خود Rebecca نصب و با روش رسمی همان پروژه Build/Deploy کنید. هیچ سورس یا باینری خصوصی Rebecca همراه انتشار نیست. نصب معمولی قالب همچنان بدون تغییر باینری کار می‌کند؛ برای پنل‌های بدون افزونه، Studio جدا در دسترس است.
+
 ## استودیوی تنظیمات
 فایل [studio.html](https://github.com/soheil819/zomorod-rebecca-ava/releases) را دانلود و در مرورگر باز کنید. چهار تم، رنگ‌ها، نام برند، پشتیبانی، زبان، نمایش بخش‌ها، ساعت‌بندی اعلان و فهرست اپلیکیشن‌ها را تنظیم کنید و از دکمه دانلود قالب استفاده کنید. خروجی HTML را در پوشه سفارشی Rebecca با نام جدید ذخیره و در تنظیمات Subscription Page Template انتخاب کنید.
 
@@ -68,7 +74,7 @@ subscription/zomorod-rebecca-0.1.1-preview.html
 </div>
 
 ```bash
-tmp=$(mktemp) && curl -fsSL "https://raw.githubusercontent.com/soheil819/zomorod-rebecca-ava/v0.1.1-preview/install.sh" -o "$tmp" && sudo bash "$tmp" --rollback /path/to/settings-backup.json
+tmp=$(mktemp) && curl -fsSL "https://raw.githubusercontent.com/soheil819/zomorod-rebecca-ava/v0.1.2-preview/install.sh" -o "$tmp" && sudo bash "$tmp" --rollback /path/to/settings-backup.json
 ```
 
 <div dir="rtl" align="right">

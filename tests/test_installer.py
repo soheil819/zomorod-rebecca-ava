@@ -51,6 +51,13 @@ class TestInstaller(unittest.TestCase):
   self.run_install();self.assertEqual(self.settings['custom_templates_directory'],str(d))
   installed=d/self.settings[KEY];installed.write_text('changed')
   self.run_install(ok=False);self.assertEqual(installed.read_text(),'changed')
+ def test_preserve_active_custom_appearance_on_upgrade(self):
+  self.run_install()
+  installed=self.data/'templates'/self.settings[KEY]
+  original=installed.read_bytes();custom=original.replace(b'"x-zomorod-theme-layout":"original"',b'"x-zomorod-theme-layout":"glass"',1)
+  self.assertNotEqual(custom,original);installed.write_bytes(custom)
+  existing=json.loads(json.dumps(self.settings));self.run_install()
+  self.assertEqual(installed.read_bytes(),custom);self.assertEqual(self.settings,existing)
  def test_rollback_conflict(self):
   self.run_install();backup=next((self.data/'zomorod-rebecca/backups').glob('*.json'))
   self.settings[KEY]='subscription/other.html';self.run_install('--rollback',str(backup),ok=False);self.assertEqual(self.settings[KEY],'subscription/other.html')
